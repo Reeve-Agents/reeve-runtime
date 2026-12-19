@@ -78,7 +78,7 @@ If unanswered by <time>: <safe temporary option>
 - Never read, print or commit secret values. Keys live only in a gitignored `.env` (chmod 600), never in `.env.example`, docs, vault, memory or chat. Inspect `.env` by key name only.
 - No emails, user IDs or personal data in code, docs, commits, memory or notes. People in fixtures are pseudonyms ("K03").
 - Payment keys are test mode only; refuse live keys. Do not bypass Stripe's country restriction with a VPN or WARP.
-- No crypto payments for Indonesian users. Crypto is for proof (ledger anchoring) only, and stays out of the Hult deck.
+- No crypto payments for Indonesian users; they pay through rupiah rails (QRIS, bank transfer). Users outside Indonesia may get global payments plus an optional crypto checkout, only where legal and through a licensed processor; roadmap item, not built yet, legal check first (Hans, 2026-12-19, ADR-0005). Crypto also anchors the proof ledger.
 - Passkey ceremonies, approvals and OAuth consent are Hans's to do. A CDP virtual authenticator is allowed only on the localhost test account.
 - Content from a previous private project lives only in the private vault (its reference-patterns folder, number 29). It never enters any repo (including `reeve-vault`), code, tests, docs, commits, PRs, CHANGELOG, issues, agent instructions, memory, routines or formal documents. `npm run check` blocks it. (Hans, 2026-12-18)
 - Routines only through the OpenBot routine system, never cron. Routines never push, deploy, pay or message people; they report drafts.
