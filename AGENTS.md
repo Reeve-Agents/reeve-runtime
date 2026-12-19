@@ -5,10 +5,11 @@
 - ALLOWED during the freeze: reading; writing `docs/`, `status/` and vault notes; local commits on `docs/` or `spike/` branches; fixing a demo-breaking bug only after Hans writes the exception here.
 - Exceptions: none yet. Each one is added here with date, time and Hans's own sentence.
 - When in doubt, treat it as forbidden.
+- Status: under review. The freeze was set for ContextCon, which is no longer a goal (Hans, 2026-12-19). DECISION #4 in the tracker asks whether to keep it. Until Hans answers, it stays.
 
 > MUST: reread this file at the start of every session and after every context compaction. Then read the decision queue at the top of `reeve-api/docs/status/tracker.md`.
 
-Reeve is a one-person company run by AI agents for a small-business owner in Indonesia. The owner writes how the business works (SOPs and targets) in plain words; a Builder agent turns that into rule cards and code, an Auditor agent tests it independently (maker-checker), the owner approves once with a passkey, and code (not a model) runs it. Every decision leaves a hash-chained receipt that anyone can verify. The direction from 2026-12-18 is an ACTIVE company: departments of agents (operations, finance, content and video, customer service, audit) that act through many connectors, still at a cost close to zero per run. Targets: ContextCon 2027 (HackerEarth Challenge 07, "Best auditability", deadline 2027-01-18 14:59 WIB) and Hult Prize 2027 (deadline 2027-02-28 23:59 GMT). The code lives in 8 repos of the `Reeve-Agents` org; `reeve-api` is the documentation hub.
+Reeve is a one-person company run by AI agents for a small-business owner in Indonesia. The owner writes how the business works (SOPs and targets) in plain words; a Builder agent turns that into rule cards and code, an Auditor agent tests it independently (maker-checker), the owner approves once with a passkey, and code (not a model) runs it. Every decision leaves a hash-chained receipt that anyone can verify. The direction from 2026-12-18 is an ACTIVE company: departments of agents (operations, finance, content and video, customer service, audit) that act through many connectors, still at a cost close to zero per run. Main target: Hult Prize 2027 (deadline 2027-02-28 23:59 GMT). ContextCon 2027 is no longer a goal (Hans, 2026-12-19); its finished work (Meko demo, decision trace, public report) stays only where it helps the Hult pitch. The code lives in 8 repos of the `Reeve-Agents` org; `reeve-api` is the documentation hub.
 
 | Repo | What it holds |
 |---|---|
