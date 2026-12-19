@@ -1,0 +1,9 @@
+{
+  "name": "reeve-runtime",
+  "private": true,
+  "description": "Holds only the repo check and the git hooks installer. No dependencies.",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "hooks:install": "git config core.hooksPath .githooks && echo \"hooks on: .githooks\""
+  }
+}
