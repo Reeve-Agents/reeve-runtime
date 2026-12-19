@@ -1,4 +1,4 @@
-"""Minimarket stock and expiry simulation engine (pack 2, docs/PACKS.md).
+"""Minimarket stock and expiry simulation engine (pack 2, reeve-api: docs/03-modules/domain-packs.md).
 
 The engine is fixed; the business logic lives in a generated ``rules`` module that must define:
 

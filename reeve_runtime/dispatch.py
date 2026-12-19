@@ -1,4 +1,4 @@
-"""Pick the engine and the constraint checks for a scenario's domain pack (docs/PACKS.md)."""
+"""Pick the engine and the constraint checks for a scenario's domain pack (reeve-api: docs/03-modules/domain-packs.md)."""
 from __future__ import annotations
 
 from typing import Any, Dict, List
