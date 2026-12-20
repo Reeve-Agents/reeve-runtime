@@ -12,3 +12,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 -E -s -m unittest discover -s tests -t .
+      - run: npm run check
