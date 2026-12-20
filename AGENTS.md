@@ -9,7 +9,7 @@
 
 > MUST: reread this file at the start of every session and after every context compaction. Then read the decision queue at the top of `reeve-api/docs/status/tracker.md`.
 
-Reeve is a one-person company run by AI agents for a small-business owner in Indonesia. The owner writes how the business works (SOPs and targets) in plain words; a Builder agent turns that into rule cards and code, an Auditor agent tests it independently (maker-checker), the owner approves once with a passkey, and code (not a model) runs it. Every decision leaves a hash-chained receipt that anyone can verify. The direction from 2026-12-18 is an ACTIVE company: departments of agents (operations, finance, content and video, customer service, audit) that act through many connectors, still at a cost close to zero per run. Main target: Hult Prize 2027 (deadline 2027-02-28 23:59 GMT). ContextCon 2027 is no longer a goal (Hans, 2026-12-19); its finished work (Meko demo, decision trace, public report) stays only where it helps the Hult pitch. The code lives in 8 repos of the `Reeve-Agents` org; `reeve-api` is the documentation hub.
+Reeve is a one-person company run by AI agents for a small-business owner in Indonesia. The owner writes how the business works (SOPs and targets) in plain words; a Builder agent turns that into rule cards and code, an Auditor agent tests it independently (maker-checker), the owner approves once with a passkey, and code (not a model) runs it. Every decision leaves a hash-chained receipt that anyone can verify. The direction from 2026-12-18 is an ACTIVE company: departments of agents (operations, finance, content and video, customer service, audit) that act through many connectors, still at a cost close to zero per run. Focus from 2026-12-20: finish Reeve development first, declared in `docs/06-design/` (a friendlier workflow automation platform where agents build, check and run the automations; Rust foundation; business-first screens). Hult Prize 2027 work starts about 2027-01-10 for the early bird (closes 2027-01-15 23:59 GMT; 2027-02-28 is the fallback). (Hans, 2026-12-20) ContextCon 2027 is no longer a goal (Hans, 2026-12-19); its finished work (Meko demo, decision trace, public report) stays only where it helps the Hult pitch. The code lives in 8 repos of the `Reeve-Agents` org; `reeve-api` is the documentation hub.
 
 | Repo | What it holds |
 |---|---|
@@ -23,12 +23,12 @@ Reeve is a one-person company run by AI agents for a small-business owner in Ind
 | `reeve-vault` | Old English copy of the design notes (not the working vault) |
 
 ## Roles
-- Owner (Hans): big decisions, business rules (`reeve-api/docs/01-business/`), merges, pushes, deploys, money, messages to people. (Hans, 2026-12-18)
+- Owner (Hans): big decisions, business rules (`reeve-api/docs/01-business/`), deploys, env, money, messages to people. (Hans, 2026-12-18) Pushes, PRs and merges after green GitHub Actions are delegated to agents. (Hans, 2026-12-20)
 - Orchestrator agent: specs, task split, review, decision queue, reports. Workers: code, tests, docs, vault notes. Anything outside agent authority goes to the decision queue. (Hans, 2026-12-18)
 
 ## Documentation map
 - Start at `reeve-api/docs/README.md`. Every other repo has a short `docs/README.md` that points there. (Hans, 2026-12-18)
-- Business rules: `docs/01-business/business-rules.md` (BR-001...). Architecture and ADRs: `docs/02-architecture/`. Module cards: `docs/03-modules/`. Status, backlog, decision queue: `docs/status/`.
+- Business rules: `docs/01-business/business-rules.md` (BR-001...). Architecture and ADRs: `docs/02-architecture/`. Module cards: `docs/03-modules/`. Status, backlog, decision queue: `docs/status/`. Design pack (vision, stakeholders, features, processes, DFD, sequences, engine, connectors, screens, platform, and a backlog for each): `docs/06-design/`. (Hans, 2026-12-20)
 - The private working vault (Indonesian) sits outside every repo. Docs never link to it; the vault may link to docs. (Hans, 2026-12-18)
 
 ## Permissions
@@ -38,16 +38,17 @@ Reeve is a one-person company run by AI agents for a small-business owner in Ind
 | Write `docs/`, status and vault notes | ✓ | — | — |
 | Edit code + tests on a work branch | ✓ | — | — |
 | Local commit | ✓ | — | — |
-| Push, open a PR | — | ✓ | — |
-| Merge to `main` (only Hans merges) | — | ✓ | — |
+| Push, open a PR | ✓ | — | — |
+| Squash merge to `main` after GitHub Actions pass | ✓ | — | — |
 | Deploy staging or production, change env | — | ✓ | — |
-| Change DB schema, RLS or grants (draft SQL + rollback) | — | ✓ | — |
+| Add a new `reeve_` table (SQL + rollback logged in `docs/04-data/migrations.md`) | ✓ | — | — |
+| Any other DB schema, RLS or grants change (draft SQL + rollback) | — | ✓ | — |
 | Write production DB data (Supabase, Meko Cloud) | — | — | ✓ |
 | Change a business rule (`BR-xxx`) | — | ✓ | — |
 | Any new paid service or spend (cap: Rp0 per month) | — | ✓ | — |
 | Send a message or email to a real person, real transaction | — | ✓ (preview first) | — |
 
-- (Hans, 2026-12-18) for every row. Permissions do not carry over: approval in one context is not approval in another.
+- (Hans, 2026-12-18) for every row; push, PR, merge and new `reeve_` tables changed by Hans on 2026-12-20. Never touch tables that belong to other apps in the shared database. Permissions do not carry over: approval in one context is not approval in another.
 - If a task needs something forbidden: STOP, write the proposal into the decision queue, do not do it.
 
 ## Workflow (spec → tasks → tests → branch → checks → review → docs → deploy)
@@ -71,7 +72,7 @@ If unanswered by <time>: <safe temporary option>
 ## Git
 - Branches: lowercase with `feature/ bugfix/ hotfix/ docs/ refactor/ chore/ infra/ spike/`. Conventional Commits `<type>(<scope>): <summary>`, with the backlog ID when there is one. (Hans, 2026-12-18)
 - Commits made by an agent end with `Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>`.
-- PRs under about 500 changed lines (lock files excluded), squash merge by Hans only. SemVer with `vX.Y.Z-rc.N` tags first. Rollback: `docs/runbooks/rollback.md`.
+- PRs under about 500 changed lines (lock files excluded), squash merge once GitHub Actions pass (Hans, 2026-12-20). SemVer with `vX.Y.Z-rc.N` tags first. Rollback: `docs/runbooks/rollback.md`.
 - Workers use their own git worktree per task and never touch another checkout's dirty files. (Hans, 2026-12-18)
 
 ## Hard rules (include in every worker brief)
@@ -86,6 +87,7 @@ If unanswered by <time>: <safe temporary option>
 
 ## Language and style
 - The project is fully in English: code, docs, UI copy, pitch video, commits. Only the private vault is in Indonesian. (Hans, 2026-12-18)
+- Owner-facing screens and messages are business-first: no technical words. Agents do the technical part, then ask the owner with a decision message (one plain question, 2 to 4 options, one recommendation, impact, risk and cost, an "Explain first" choice). See `docs/06-design/principles.md`. (Hans, 2026-12-20)
 - Plain words, measured claims (numbers and dates, not "fast" or "good"), non-technical summary first, no em dash. Unknown data is `[AWAITING DATA: ...]`, open choices are `[AWAITING DECISION: ...]`.
 - Status words are honest: live / ready, not deployed / draft. Claims about code carry `path:line`.
 - Pitch video: soft SFX only, no loud stingers.
